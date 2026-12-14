@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="125" viewBox="0 0 1200 125" role="img" aria-label="Información de contacto DICOL">
+  <rect width="1200" height="125" fill="#111214"/>
+  <path d="M1040 0 H1200 V125 H950 Z" fill="#16884b"/>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="17">
+    <text x="70" y="42">Autopista Medellín Km 3.5</text><text x="70" y="67">Centro Empresarial Metropolitano</text><text x="70" y="92">Módulo 1 Bodega 24</text>
+    <text x="385" y="42">+57 (310) 2546995</text><text x="385" y="67">+57 (310) 4070573</text>
+    <text x="730" y="42">@droneinnovationcol</text><text x="730" y="67">www.dicol.lat</text>
+  </g>
+  <g stroke="#ffffff" stroke-width="3" fill="none">
+    <circle cx="45" cy="40" r="13"/><path d="M40 40 L45 34 L50 40 L45 46 Z"/>
+    <circle cx="360" cy="40" r="13"/><path d="M360 31 V40 L366 44"/>
+    <circle cx="700" cy="40" r="13"/><path d="M691 40 H709 M700 31 V49"/>
+    <circle cx="700" cy="67" r="13"/><path d="M691 67 H709"/>
+  </g>
+  <g transform="translate(1080 62)" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="34"/><circle r="8" fill="#ffffff" stroke="none"/>
+    <path d="M0 -50 L9 -10 L0 -20 L-9 -10 Z M50 0 L10 9 L20 0 L10 -9 Z M0 50 L-9 10 L0 20 L9 10 Z M-50 0 L-10 -9 L-20 0 L-10 9 Z"/>
+  </g>
+</svg>
