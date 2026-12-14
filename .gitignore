@@ -1,0 +1,10 @@
+# Documentos y datos de trabajo: no subir al repositorio
+*.xlsx
+*.xls
+*.xlsm
+*.pdf
+*.csv
+/exports/
+/documentos/
+.DS_Store
+Thumbs.db
