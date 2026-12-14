@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-label="DICOL - Drone Innovation Col">
+  <rect width="1200" height="170" fill="#ffffff"/>
+  <path d="M0 42 H1200 V125 H0 Z" fill="#111214"/>
+  <path d="M82 8 H590 L500 142 H0 Z" fill="#16884b"/>
+  <text x="145" y="101" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="500" letter-spacing="15">DICOL</text>
+  <g transform="translate(475 76)" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="26"/><circle r="7" fill="#ffffff" stroke="none"/>
+    <path d="M0 -39 L7 -9 L0 -16 L-7 -9 Z M39 0 L9 7 L16 0 L9 -7 Z M0 39 L-7 9 L0 16 L7 9 Z M-39 0 L-9 -7 L-16 0 L-9 7 Z"/>
+    <path d="M0 -15 V-7 M15 0 H7 M0 15 V7 M-15 0 H-7"/>
+  </g>
+  <g fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="end">
+    <text x="1120" y="76">contabilidad@dicol.lat</text>
+    <text x="1120" y="106">notificaciones@dicol.lat</text>
+  </g>
+  <g transform="translate(1145 90)" fill="none" stroke="#ffffff" stroke-width="3">
+    <circle r="18"/><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -6 L0 2 L10 -6"/>
+  </g>
+</svg>
