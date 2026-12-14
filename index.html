@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulario digital para gestionar el Acta Técnica de Despiece DICOL.">
+  <title>Gestión de Acta Técnica | DICOL</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-brand">
+        <img src="assets/dicol-header.svg" alt="DICOL" class="app-logo">
+        <div><p class="eyebrow">DRONE INNOVATION COL</p><h1>Gestión de acta técnica</h1><p class="subheading">Acta técnica de despiece · Desensamble de equipos y registro de piezas obtenidas</p></div>
+      </div>
+      <div class="header-actions">
+        <span class="local-tag"><span class="status-dot"></span> Trabajo local en este navegador</span>
+        <button class="btn btn-primary" id="printButton" type="button">Generar acta / Guardar PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-strip">
+        <div><strong>Completa el acta en dos pasos y carga el despiece desde Excel.</strong><p>El archivo Excel se procesa en tu navegador. Sus datos no se envían a un servidor.</p></div>
+        <div class="step-indicator"><span class="step-badge active">1</span><span>Datos y aprobaciones</span><span class="step-line"></span><span class="step-badge">2</span><span>Importar piezas</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones del acta">
+        <button class="tab active" type="button" data-tab="general">1. Datos generales</button>
+        <button class="tab" type="button" data-tab="approvals">2. Firmas y aprobaciones</button>
+        <button class="tab" type="button" data-tab="parts">3. Relación de piezas (Excel)</button>
+      </nav>
+
+      <section class="tab-panel active" id="panel-general">
+        <div class="panel-heading"><div><p class="eyebrow">HOJA 1 DEL FORMATO</p><h2>Datos del desensamble</h2></div><span class="panel-note">Los campos con información de ejemplo pueden editarse.</span></div>
+        <form id="generalForm">
+          <div class="section-title">Identificación de la empresa</div>
+          <div class="form-grid two">
+            <label class="field"><span>Empresa / razón social</span><input id="empresa" value="DRONE INNOVATION COL"></label>
+            <label class="field"><span>NIT</span><input id="nit" value="901721119-1"></label>
+          </div>
+          <div class="section-title">1. Datos generales</div>
+          <div class="form-grid three">
+            <label class="field"><span>Número de acta</span><input id="numeroActa" placeholder="Ej. 0001"></label>
+            <label class="field"><span>Fecha de desensamble</span><input id="fechaDesensamble" type="date"></label>
+            <label class="field"><span>Lugar / sede</span><input id="lugarSede" value="DICOL - COTA"></label>
+          </div>
+          <div class="form-grid two">
+            <label class="field"><span>Referencia del equipo</span><input id="referenciaEquipo" placeholder="Ej. AGRAS T70P"></label>
+            <label class="field"><span>Serial del equipo</span><input id="serialEquipo" placeholder="Se puede completar desde el Excel"></label>
+          </div>
+          <label class="field"><span>Marca / descripción del equipo</span><input id="marcaEquipo" placeholder="Marca y descripción"></label>
+
+          <div class="section-title">2. Declaración de importación de origen</div>
+          <p class="form-explainer">Se identifica la declaración de importación mediante la cual ingresó al país el equipo objeto de esta acta.</p>
+          <div class="form-grid three">
+            <label class="field"><span>N.º de declaración de importación</span><input id="declaracionImportacion"></label>
+            <label class="field"><span>Fecha de la declaración</span><input id="fechaDeclaracion" type="date"></label>
+            <label class="field"><span>País de origen</span><input id="paisOrigen"></label>
+          </div>
+          <label class="field"><span>Proveedor / exportador</span><input id="proveedorExportador"></label>
+          <label class="check-line"><input id="adjuntaDeclaracion" type="checkbox"><span>Se adjunta copia de la declaración de importación</span></label>
+
+          <div class="section-title">3. Motivo del despiece</div>
+          <div class="check-grid">
+            <label><input type="checkbox" name="motivo" value="Daño irreparable"> Daño irreparable</label>
+            <label><input type="checkbox" name="motivo" value="Obsolescencia"> Obsolescencia</label>
+            <label><input type="checkbox" name="motivo" value="Aprovechamiento de repuestos"> Aprovechamiento de repuestos</label>
+            <label><input type="checkbox" name="motivo" value="Baja de inventario"> Baja de inventario</label>
+            <label><input type="checkbox" name="motivo" value="Otro"> Otro</label>
+          </div>
+          <label class="field"><span>Descripción / justificación del motivo</span><textarea id="motivoDetalle" rows="2"></textarea></label>
+
+          <div class="section-title">4. Responsable técnico</div>
+          <div class="form-grid three">
+            <label class="field"><span>Nombre completo</span><input id="responsableNombre"></label>
+            <label class="field"><span>Cargo</span><input id="responsableCargo"></label>
+            <label class="field"><span>Documento de identidad</span><input id="responsableDocumento"></label>
+          </div>
+
+          <div class="section-title">5. Estado del equipo</div>
+          <div class="check-grid">
+            <label><input type="checkbox" name="estado" value="Nuevo"> Nuevo</label>
+            <label><input type="checkbox" name="estado" value="Usado"> Usado</label>
+            <label><input type="checkbox" name="estado" value="Reacondicionado"> Reacondicionado</label>
+            <label><input type="checkbox" name="estado" value="Averiado"> Averiado</label>
+            <label><input type="checkbox" name="estado" value="Incompleto"> Incompleto</label>
+            <label><input type="checkbox" name="estado" value="Otro"> Otro</label>
+          </div>
+          <label class="field"><span>Observaciones sobre el estado (daños visibles, faltantes, funcionamiento previo)</span><textarea id="observacionesEstado" rows="3"></textarea></label>
+        </form>
+        <div class="panel-footer"><span>Hoja 1 · Datos generales y estado del equipo</span><button class="btn btn-primary" type="button" data-go="approvals">Continuar a firmas →</button></div>
+      </section>
+
+      <section class="tab-panel" id="panel-approvals">
+        <div class="panel-heading"><div><p class="eyebrow">HOJA 2 DEL FORMATO</p><h2>Firmas y aprobaciones</h2></div><span class="panel-note">Diligencia los responsables y el flujo de aprobación.</span></div>
+        <form id="approvalForm">
+          <div class="section-title">8. Firmas y aprobaciones</div>
+          <p class="form-explainer">Flujo: Ejecuta el desensamble &gt; Inventarios &gt; Gerencia &gt; Contadora &gt; Envío a Revisoría Fiscal.</p>
+          <div class="approval-card"><h3>1. Ejecuta el desensamble</h3>
+            <div class="form-grid two"><label class="field"><span>Nombre completo</span><input id="ejecutaNombre"></label><label class="field"><span>Cargo / documento</span><input id="ejecutaCargoDocumento"></label></div>
+            <div class="form-grid two"><label class="field"><span>Fecha (DD/MM/AAAA)</span><input id="ejecutaFecha" type="date"></label><label class="field"><span>Firma</span><input id="ejecutaFirma" placeholder="Nombre / firma digitalizada pendiente"></label></div>
+          </div>
+          <div class="approval-card"><h3>2. Aprobación - Responsable de inventarios</h3>
+            <div class="form-grid two"><label class="field"><span>Nombre completo</span><input id="inventariosNombre"></label><label class="field"><span>Cargo / documento</span><input id="inventariosCargoDocumento"></label></div>
+            <div class="form-grid two"><label class="field"><span>Fecha (DD/MM/AAAA)</span><input id="inventariosFecha" type="date"></label><label class="field"><span>Firma</span><input id="inventariosFirma"></label></div>
+          </div>
+          <div class="approval-card"><h3>3. Aprobación - Gerencia</h3>
+            <div class="form-grid two"><label class="field"><span>Nombre completo</span><input id="gerenciaNombre"></label><label class="field"><span>Cargo / documento</span><input id="gerenciaCargoDocumento"></label></div>
+            <div class="form-grid two"><label class="field"><span>Fecha (DD/MM/AAAA)</span><input id="gerenciaFecha" type="date"></label><label class="field"><span>Firma</span><input id="gerenciaFirma"></label></div>
+          </div>
+          <div class="approval-card"><h3>4. Aprobación - Contadora</h3>
+            <div class="form-grid two"><label class="field"><span>Nombre completo</span><input id="contadoraNombre"></label><label class="field"><span>N.º tarjeta profesional</span><input id="contadoraTarjeta"></label></div>
+            <div class="form-grid two"><label class="field"><span>Fecha (DD/MM/AAAA)</span><input id="contadoraFecha" type="date"></label><label class="field"><span>Firma</span><input id="contadoraFirma"></label></div>
+          </div>
+          <div class="approval-card"><h3>5. Envío a Revisoría Fiscal</h3>
+            <div class="check-grid">
+              <label><input type="checkbox" id="envioActaCompleta"> Acta firmada y completa</label>
+              <label><input type="checkbox" id="envioFotografias"> Se anexan fotografías y soportes de importación</label>
+              <label><input type="checkbox" id="envioCorreo"> Enviada por correo</label>
+              <label><input type="checkbox" id="envioFisico"> Enviada en físico</label>
+            </div>
+            <div class="form-grid three"><label class="field"><span>Fecha de envío</span><input id="fechaEnvio" type="date"></label><label class="field"><span>Enviado por</span><input id="enviadoPor"></label><label class="field"><span>Medio / N.º de guía o radicado</span><input id="guiaRadicado"></label></div>
+            <div class="form-grid three"><label class="field"><span>Recibido por Revisoría Fiscal (nombre)</span><input id="recibidoNombre"></label><label class="field"><span>Fecha de recibido</span><input id="fechaRecibido" type="date"></label><label class="field"><span>T.P. revisor fiscal</span><input id="tpRevisor"></label></div>
+            <label class="field"><span>Firma / sello de recibido - Revisoría Fiscal</span><input id="firmaRecibido"></label>
+          </div>
+        </form>
+        <p class="legal-note">Con su firma, los intervinientes certifican que la información consignada en esta acta es veraz, que el desensamble se realizó en las condiciones descritas y que las piezas obtenidas fueron ingresadas al inventario conforme a los registros de la empresa.</p>
+        <div class="panel-footer"><button class="btn btn-light" type="button" data-go="general">← Volver a datos</button><button class="btn btn-primary" type="button" data-go="parts">Continuar a relación de piezas →</button></div>
+      </section>
+
+      <section class="tab-panel" id="panel-parts">
+        <div class="panel-heading"><div><p class="eyebrow">SECCIÓN 6 · HOJA 3 Y CONTINUACIÓN</p><h2>Relación de piezas obtenidas</h2></div><span class="panel-note">Carga el archivo de costeo y revisa la información detectada.</span></div>
+        <div class="import-card">
+          <div class="upload-icon" aria-hidden="true">XLS</div>
+          <div class="upload-copy"><h3>Importar despiece desde Excel</h3><p>Selecciona el archivo de costeo. La aplicación leerá la primera hoja y reconocerá las columnas del formato de DICOL.</p>
+            <label class="file-picker"><input id="excelFile" type="file" accept=".xlsx,.xls,.xlsm"><span>Seleccionar archivo Excel</span></label>
+            <p class="file-name" id="fileName">Ningún archivo seleccionado</p>
+          </div>
+        </div>
+        <div class="mapping-box"><strong>Columnas que reconoce del archivo de ejemplo</strong>
+          <div class="mapping-list"><span>PIEZAS → Código interno</span><span>DESCRIPCION → Descripción</span><span>SERIAL → Serial / Part No.</span><span>CANTIDAD → Cant.</span><span>COSTO UND COP → Valor unit. (COP)</span></div>
+          <p>También lee COSTO REAL COP y COSTO REAL USD para calcular el valor total estimado cuando esas columnas estén disponibles.</p>
+        </div>
+        <div class="totals-grid" id="totals">
+          <div class="total-card"><span>Total de ítems</span><strong id="totalItems">0</strong></div>
+          <div class="total-card"><span>Total de unidades</span><strong id="totalUnits">0</strong></div>
+          <div class="total-card"><span>Valor total estimado (COP)</span><strong id="totalCOP">$ 0</strong></div>
+          <div class="total-card"><span>Valor total estimado (USD)</span><strong id="totalUSD">—</strong></div>
+        </div>
+        <div class="preview-heading"><h3>Vista previa de piezas</h3><span id="rowCount">Sin registros importados</span></div>
+        <div class="table-wrap"><table class="preview-table">
+          <thead><tr><th>N.º</th><th>Código interno</th><th>Descripción</th><th>Serial / Part No.</th><th>Cant.</th><th>Valor unit. (COP)</th></tr></thead>
+          <tbody id="partsPreview"><tr><td colspan="6" class="empty-state">Importa tu Excel para mostrar aquí la relación de piezas.</td></tr></tbody>
+        </table></div>
+        <label class="field notes-field"><span>Observaciones sobre las piezas (traslado a bodega, destino de desechos, piezas faltantes)</span><textarea id="observacionesPiezas" rows="3"></textarea></label>
+        <div class="panel-footer"><button class="btn btn-light" type="button" data-go="approvals">← Volver a firmas</button><button class="btn btn-primary" id="printButtonBottom" type="button">Generar acta / Guardar PDF</button></div>
+        <div class="notice" id="importNotice" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="app-footer">DICOL · Drone Innovation Col <span>Formato digital de uso interno</span></footer>
+  </div>
+  <div id="print-document" class="print-root" aria-hidden="true"></div>
+</body>
+</html>
